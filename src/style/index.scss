@@ -1,38 +1,118 @@
 @use 'bulma';
 
-$orange: #ff9100;
-$bg-gradient: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+// One palette for the whole app: cream background, dark ink, cheese-yellow
+// accent, and three verdict colours.
+:root {
+  --cheese-bg: #fff7e0;
+  --cheese-surface: #ffffff;
+  --cheese-ink: #2b2118;
+  --cheese-muted: #6b5a48;
+  --cheese-accent: #f2b705;
+  --cheese-accent-ink: #2b2118;
+  --cheese-border: #e6d6ad;
+
+  --verdict-liked: #2e8b57;
+  --verdict-tolerated: #d98a00;
+  --verdict-no: #c0392b;
+  --verdict-unknown: #8a7b68;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cheese-bg: #1f1a14;
+    --cheese-surface: #2b241c;
+    --cheese-ink: #f6ecd6;
+    --cheese-muted: #bfae92;
+    --cheese-border: #4a3f30;
+  }
+}
 
 html {
-  height: 100%;
-  -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-image: $bg-gradient;
+  min-height: 100%;
+  background: var(--cheese-bg);
+  color: var(--cheese-ink);
 }
 
 body,
 #app {
-  height: 100%;
+  min-height: 100vh;
+  background: var(--cheese-bg);
+  color: var(--cheese-ink);
 }
 
-.main {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.title,
+.subtitle,
+.label,
+.content,
+.content li {
+  color: var(--cheese-ink);
 }
 
+.subtitle {
+  color: var(--cheese-muted);
+}
+
+.box {
+  background: var(--cheese-surface);
+  color: var(--cheese-ink);
+  border: 1px solid var(--cheese-border);
+  box-shadow: none;
+}
+
+// Buttons: outlined in ink by default, solid cheese-yellow for the main action.
 .button {
-  transition: transform 220ms ease-in-out, background-color 400ms ease;
-  position: relative;
+  background: transparent;
+  color: var(--cheese-ink);
+  border: 1px solid var(--cheese-ink);
+  transition: transform 220ms ease-in-out, background-color 200ms ease;
 
   &:hover {
-    transform: translateY(-2.8px);
+    transform: translateY(-2px);
+    background: var(--cheese-surface);
+    color: var(--cheese-ink);
+    border-color: var(--cheese-ink);
   }
 
   &:active {
-    transform: translateY(2.8px);
+    transform: translateY(1px);
+  }
+
+  &.is-primary,
+  &.is-primary:hover {
+    background: var(--cheese-accent);
+    border-color: var(--cheese-accent);
+    color: var(--cheese-accent-ink);
+    font-weight: 600;
+  }
+
+  &[aria-pressed='true'],
+  &[aria-pressed='true']:hover {
+    background: var(--cheese-ink);
+    border-color: var(--cheese-ink);
+    color: var(--cheese-bg);
+  }
+}
+
+.verdict {
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  max-width: 28rem;
+  width: 100%;
+  color: #fff;
+
+  .title,
+  p {
+    color: inherit;
+  }
+
+  &.level-2 { background: var(--verdict-liked); }
+  &.level-1 { background: var(--verdict-tolerated); }
+  &.level-0 { background: var(--verdict-no); }
+  &.level-unknown { background: var(--verdict-unknown); }
+  &.pending {
+    background: var(--cheese-surface);
+    color: var(--cheese-ink);
+    border: 1px solid var(--cheese-border);
   }
 }

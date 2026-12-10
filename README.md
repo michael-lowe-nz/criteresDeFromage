@@ -1,22 +1,18 @@
-# preact
+# The Cheese Rules 🧀
 
-## CLI Commands
+Michael's cheese preferences as an app, live at https://cheese.michaellowe.nz.
 
-``` bash
-# install dependencies
+The rules live in [`src/rules.js`](src/rules.js) and score a cheese situation:
+
+- **2** – Liked (Section 1)
+- **1** – Tolerated under extreme circumstances (Section 2)
+- **0** – Will not be tolerated; prepare the food without the offending cheese (Section 3)
+
+Section 3 overrides everything, then Section 1 beats Section 2.
+
+```bash
 npm install
-
-# serve with hot reload at localhost:8080
-npm run dev
-
-# build for production with minification
-npm run build
-
-# test the production build locally
-npm run serve
-
-# run tests with jest and preact-render-spy 
-npm run test
+npm run dev     # http://localhost:8080
+npm test        # rule tests (node:test)
+npm run build   # outputs to build/, deployed by Netlify (see netlify.toml)
 ```
-
-For detailed explanation on how things work, checkout the [CLI Readme](https://github.com/developit/preact-cli/blob/master/README.md).
