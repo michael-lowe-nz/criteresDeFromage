@@ -12,14 +12,22 @@ const Rules = () => {
   const [active, setActive] = useState(null)
   const list = useRef(null)
 
-  // On scroll, whichever section crosses the middle of the screen tints the poster.
+  // Once the visitor scrolls, whichever section crosses the middle of the
+  // screen tints the poster. Waiting for a scroll keeps "RULES" up on arrival.
   useEffect(() => {
-    const io = new IntersectionObserver(
-      entries => entries.forEach(e => e.isIntersecting && setActive(Number(e.target.dataset.level))),
-      { rootMargin: '-45% 0px -45% 0px' }
-    )
-    list.current.querySelectorAll('[data-level]').forEach(el => io.observe(el))
-    return () => io.disconnect()
+    let io
+    const start = () => {
+      io = new IntersectionObserver(
+        entries => entries.forEach(e => e.isIntersecting && setActive(Number(e.target.dataset.level))),
+        { rootMargin: '-45% 0px -45% 0px' }
+      )
+      list.current.querySelectorAll('[data-level]').forEach(el => io.observe(el))
+    }
+    window.addEventListener('scroll', start, { once: true, passive: true })
+    return () => {
+      window.removeEventListener('scroll', start)
+      io?.disconnect()
+    }
   }, [])
 
   const section = SECTIONS.find(s => s.level === active)
