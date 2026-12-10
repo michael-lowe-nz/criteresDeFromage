@@ -1,5 +1,7 @@
 import { h } from 'preact'
 
+const BODY_COLORS = { 2: '#2e8b57', 1: '#d98a00', 0: '#c0392b' }
+
 const Guy = ({ mood }) => (
     <svg xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 200 200'
@@ -16,7 +18,8 @@ const Guy = ({ mood }) => (
         </defs>
         <g clipPath='url(#_clipPath_zgAt5EJ2ZBsGO2Meg5vSZ1ieBC3jNOLX)'>
             <path id="guy-body" class="guy-body" d='M 11 99.064 C 11 46.098 62.019 3.097 124.86 3.097 C 187.701 3.097 181.79 7.061 181.79 60.027 C 181.79 112.993 208.629 177.343 124.86 195.032 C 63.903 207.904 11 152.03 11 99.064 Z'
-                fill='#2ECC71' />
+                fill={BODY_COLORS[mood] ?? '#f2b705'}
+                style={{ transition: 'fill 300ms ease' }} />
             <path d='M 65.486 17.18 C 32.815 34.056 11 64.43 11 99.064 C 11 152.03 63.903 207.904 124.86 195.032 C 160.157 187.579 175.816 171.841 182.12 152.16 L 65.486 17.18 Z'
                 fill='#FFF' opacity='0.16' />
             <g id='Group'>

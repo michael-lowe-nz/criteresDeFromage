@@ -26,7 +26,7 @@ export default class Questions extends Component {
     return (
       <div class={`container ${style.layout}`}>
         <div class={style.questions}>
-          <h1 class="title has-text-white">Is this cheese OK?</h1>
+          <h1 class="title">Is this cheese OK?</h1>
           {visibleQuestions(answers).map(question => (
             <div class="field" key={question.id}>
               <label class="label">{question.text}</label>
@@ -34,7 +34,7 @@ export default class Questions extends Component {
                 {question.answers.map(answer => (
                   <button
                     type="button"
-                    class={`button ${answers[question.id] === answer.value ? `is-dark ${style.selected}` : 'is-dark is-outlined'}`}
+                    class="button"
                     aria-pressed={answers[question.id] === answer.value}
                     onClick={() => this.handleAnswer(question.id, answer.value)}
                   >
@@ -45,8 +45,8 @@ export default class Questions extends Component {
             </div>
           ))}
           <div class="buttons">
-            <button type="button" class="button is-light is-outlined" onClick={this.reset}>Start again</button>
-            <Link href="/rules" class="button is-light is-outlined">Read the rules</Link>
+            <button type="button" class="button" onClick={this.reset}>Start again</button>
+            <Link href="/rules" class="button">Read the rules</Link>
           </div>
         </div>
         <div class={style.result}>
