@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "build"
+
+# Single-page app: let preact-router handle /questions and /rules
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

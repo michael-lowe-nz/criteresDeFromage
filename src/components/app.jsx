@@ -3,6 +3,7 @@ import { Router } from 'preact-router';
 
 import Home from '../routes/home/index.jsx';
 import Questions from '../routes/questions/index.jsx';
+import Rules from '../routes/rules/index.jsx';
 
 if (import.meta.hot) {
     import('preact/debug');
@@ -23,6 +24,7 @@ export default class App extends Component {
                 <Router onChange={this.handleRoute}>
                     <Home path="/" />
                     <Questions path="/questions" />
+                    <Rules path="/rules" />
                 </Router>
             </div>
         );

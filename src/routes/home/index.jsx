@@ -22,6 +22,9 @@ export default class Home extends Component {
               <Link href="/questions" class={`button is-light ${style.button}`}>Begin</Link>
             </p>
             <p class="control">
+              <Link href="/rules" class="button is-outlined is-light">The rules</Link>
+            </p>
+            <p class="control">
               <a rel="noopener noreferrer" target="_blank" href="https://github.com/michael-lowe-nz/criteresDeFromage" class="button is-outlined is-light">wtf lol</a>
             </p>
           </div>

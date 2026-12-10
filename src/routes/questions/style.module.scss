@@ -1,4 +1,36 @@
-// Questions component styles
+.layout {
+  display: flex;
+  gap: 2rem;
+  padding: 3rem 1rem;
+  min-height: 100%;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+  }
+}
+
 .questions {
-  // Add any specific styles here if needed
+  flex: 1;
+}
+
+.answers {
+  flex-wrap: wrap;
+}
+
+.result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.selected,
+.selected:hover,
+.selected:focus {
+  background-color: #222 !important;
+  border-color: #222 !important;
+  color: #fff !important;
 }
