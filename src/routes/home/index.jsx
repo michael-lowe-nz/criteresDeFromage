@@ -1,35 +1,35 @@
-import { h, Component } from 'preact';
-import { Link } from 'preact-router/match';
+import { h } from 'preact'
+import { useState } from 'preact/hooks'
+import { Link } from 'preact-router/match'
+import Poster, { Span } from '../../components/poster.jsx'
 
-export default class Home extends Component {
-  render() {
+// Hovering a way in previews where it leads: Begin glows like a yes.
+const Home = () => {
+  const [tone, setTone] = useState('idle')
+  const preview = next => ({
+    onPointerEnter: () => setTone(next),
+    onPointerLeave: () => setTone('idle'),
+    onFocus: () => setTone(next),
+    onBlur: () => setTone('idle'),
+  })
 
-    const styles = {
-      minHeight: '100vh',
-      justifyContent: 'center',
-      display: 'flex',
-      alignItems: 'center',
-      padding: '3rem 1.5rem'
-    }
-
-    return (
-      <div style={styles} class="home">
-        <div>
-          <h1 class="title is-1">The Cheese Rules</h1>
-          <p class="subtitle">a Michael Lowe preference project</p>
-          <div class="field is-grouped">
-            <p class="control">
-              <Link href="/questions" class="button is-primary">Begin</Link>
-            </p>
-            <p class="control">
-              <Link href="/rules" class="button">The rules</Link>
-            </p>
-            <p class="control">
-              <a rel="noopener noreferrer" target="_blank" href="https://github.com/michael-lowe-nz/criteresDeFromage" class="button">wtf lol</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  return (
+    <Poster
+      full
+      tone={tone}
+      horizon={0.78}
+      word="CHEESE"
+      top={['Michael Lowe', 'Preference', 'Project']}
+      bottom={[
+        <span key="a">The Cheese Rules</span>,
+        <Span
+          key="b"
+          from={<Link href="/questions" class="cta" {...preview(2)}>Begin</Link>}
+          to={<Link href="/rules" class="cta" {...preview(0)}>The rules</Link>}
+        />,
+      ]}
+    />
+  )
 }
+
+export default Home
